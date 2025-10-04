@@ -1,21 +1,27 @@
 // components/Background.tsx
 import React, { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Dimensions } from 'react-native';
 
-// Definisikan props dengan tipe children
 interface BackgroundProps {
   children: ReactNode;
 }
 
 const Background = ({ children }: BackgroundProps) => {
+  const windowWidth = Dimensions.get('window').width;
+  const windowHeight = Dimensions.get('window').height;
+
+  // Hitung jumlah baris dan kolom berdasarkan ukuran layar
+  const dotsPerRow = Math.ceil(windowWidth / 30); // Jarak horizontal 30px
+  const dotsPerColumn = Math.ceil(windowHeight / 30); // Jarak vertikal 30px
+
   return (
     <View style={styles.container}>
-      {/* Pola Titik-Titik Putih */}
+      {/* Pola Titik-Titik Putih (Grid) */}
       <View style={styles.patternContainer}>
-        {Array.from({ length: 25 }, (_, i) => (
-          <View key={`row-${i}`} style={styles.row}>
-            {Array.from({ length: 40 }, (_, j) => (
-              <View key={`dot-${i}-${j}`} style={styles.dot} />
+        {Array.from({ length: dotsPerColumn }, (_, row) => (
+          <View key={`row-${row}`} style={styles.row}>
+            {Array.from({ length: dotsPerRow }, (_, col) => (
+              <View key={`dot-${row}-${col}`} style={styles.dot} />
             ))}
           </View>
         ))}
@@ -32,7 +38,7 @@ const Background = ({ children }: BackgroundProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#6633FF',
+    backgroundColor: '#6633FF', // Ungu sesuai desain
   },
   patternContainer: {
     position: 'absolute',
@@ -49,10 +55,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   dot: {
-    width: 2,
-    height: 2,
+    width: 4,
+    height: 4,
     backgroundColor: '#FFFFFF',
-    borderRadius: 1,
+    borderRadius: 2,
     marginHorizontal: 5,
   },
   content: {

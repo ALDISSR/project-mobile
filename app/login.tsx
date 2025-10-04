@@ -1,4 +1,4 @@
-// app/login.tsx import React from 'react'; import { View, Text, TextInput, TouchableOpacity, StyleSheet, } from 'react-native'; import { useRouter } from 'expo-router'; import Background from '../components/Background'; // 👈 Import komponen Background const LoginScreen = () => { const router = useRouter(); return ( <Background> {/* 👈 Bungkus semua konten dengan Background */} {/* User Icon */} <View style={styles.iconContainer}> <Text style={styles.userIcon}>👤</Text> </View> {/* Title */} <Text style={styles.title}>Login</Text> {/* Username Input */} <Text style={styles.label}>Username</Text> <TextInput style={styles.input} placeholder="" placeholderTextColor="#999" autoCapitalize="none" /> {/* Password Input */} <Text style={styles.label}>password</Text> <TextInput style={styles.input} placeholder="" placeholderTextColor="#999" secureTextEntry={true} autoCapitalize="none" /> {/* Login Button */} <TouchableOpacity style={styles.button}> <Text style={styles.buttonText}>LOGIN</Text> </TouchableOpacity> {/* Create Account Button */} <TouchableOpacity style={styles.createAccountButton} onPress={() => router.push('/sign-up')} > <Text style={styles.createAccountButtonText}>Create account</Text> </TouchableOpacity> </Background> ); }; const styles = StyleSheet.create({ iconContainer: { marginBottom: 20, }, userIcon: { fontSize: 80, color: '#000', }, title: { fontSize: 24, fontWeight: 'bold', color: '#000', marginBottom: 30, }, label: { alignSelf: 'flex-start', fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 5, }, input: { width: '100%', height: 40, backgroundColor: '#FFF', borderRadius: 5, paddingHorizontal: 10, marginBottom: 20, fontSize: 16, }, button: { width: '100%', height: 40, backgroundColor: '#FFF', borderRadius: 5, justifyContent: 'center', alignItems: 'center', marginBottom: 15, }, buttonText: { fontSize: 18, fontWeight: 'bold', color: '#000', }, createAccountButton: { width: '100%', height: 40, backgroundColor: '#FFF', borderRadius: 5, justifyContent: 'center', alignItems: 'center', }, createAccountButtonText: { fontSize: 18, fontWeight: 'bold', color: '#000', }, }); export default LoginScreen;// app/login.tsx
+// app/home/page.tsx
 import React from 'react';
 import {
   View,
@@ -6,115 +6,210 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  ScrollView,
+  Image,
 } from 'react-native';
-import { useRouter } from 'expo-router';
-import Background from '../components/Background'; // 👈 Import komponen Background
+import Background from '../components/Background';
 
-const LoginScreen = () => {
-  const router = useRouter();
-
+const HomeScreen = () => {
   return (
-    <Background> {/* 👈 Bungkus semua konten dengan Background */}
-      {/* User Icon */}
-      <View style={styles.iconContainer}>
-        <Text style={styles.userIcon}>👤</Text>
+    <Background>
+      {/* Search Bar */}
+      <View style={styles.searchContainer}>
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Cari barang anda di sini"
+          placeholderTextColor="#999"
+        />
       </View>
 
-      {/* Title */}
-      <Text style={styles.title}>Login</Text>
+      {/* Product List */}
+      <ScrollView contentContainerStyle={styles.productsContainer}>
+        {/* Product Card 1 - iPhone */}
+        <View style={styles.productCard}>
+          <Text style={styles.productTitle}>Iphone 16 Pro Max</Text>
+          <Text style={styles.productDesc}>
+            Terbaru, cocok buat main game, dan cinematic foto dan video.
+          </Text>
+          <View style={styles.productFooter}>
+            <Text style={styles.price}>Rp 125.000 /hari</Text>
+            <Image
+              source={{ uri: 'https://via.placeholder.com/80x80/333333/FFFFFF?text=iPhone' }}
+              style={styles.productImage}
+            />
+          </View>
+        </View>
 
-      {/* Username Input */}
-      <Text style={styles.label}>Username</Text>
-      <TextInput
-        style={styles.input}
-        placeholder=""
-        placeholderTextColor="#999"
-        autoCapitalize="none"
-      />
+        {/* Product Card 2 - Asus Laptop */}
+        <View style={styles.productCard}>
+          <Text style={styles.productTitle}>Asus Vivobook Go 14</Text>
+          <Text style={styles.productDesc}>
+            1. Portabilitas dan Desain Tahan Banting{'\n'}
+            2. Performa Andal dan Fleksibel
+          </Text>
+          <View style={styles.productFooter}>
+            <Text style={styles.price}>Rp 350.000 /hari</Text>
+            <Image
+              source={{ uri: 'https://via.placeholder.com/80x80/444444/FFFFFF?text=Laptop' }}
+              style={styles.productImage}
+            />
+          </View>
+        </View>
 
-      {/* Password Input */}
-      <Text style={styles.label}>password</Text>
-      <TextInput
-        style={styles.input}
-        placeholder=""
-        placeholderTextColor="#999"
-        secureTextEntry={true}
-        autoCapitalize="none"
-      />
+        {/* Product Card 3 - Nikon Camera */}
+        <View style={styles.productCard}>
+          <Text style={styles.productTitle}>Nikon Z6 III</Text>
+          <Text style={styles.productDesc}>
+            1. Prosesor EXPEED 7 Super Cepat{'\n'}
+            2. Autofokus Pintar
+          </Text>
+          <View style={styles.productFooter}>
+            <Text style={styles.price}>Rp 500.000 /hari</Text>
+            <Image
+              source={{ uri: 'https://via.placeholder.com/80x80/555555/FFFFFF?text=Camera' }}
+              style={styles.productImage}
+            />
+          </View>
+        </View>
+      </ScrollView>
 
-      {/* Login Button */}
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>LOGIN</Text>
-      </TouchableOpacity>
+      {/* Category Buttons (Handphone, Laptop, Camera) */}
+      <View style={styles.categoryContainer}>
+        <TouchableOpacity style={[styles.categoryButton, styles.handphoneBtn]}>
+          <Text style={styles.categoryText}>Handphone</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.categoryButton, styles.laptopBtn]}>
+          <Text style={styles.categoryText}>Laptop</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.categoryButton, styles.cameraBtn]}>
+          <Text style={styles.categoryText}>Camera</Text>
+        </TouchableOpacity>
+      </View>
 
-      {/* Create Account Button */}
-      <TouchableOpacity
-        style={styles.createAccountButton}
-        onPress={() => router.push('/sign-up')}
-      >
-        <Text style={styles.createAccountButtonText}>Create account</Text>
-      </TouchableOpacity>
+      {/* Bottom Navigation */}
+      <View style={styles.bottomNav}>
+        <TouchableOpacity style={styles.navItem}>
+          <Text style={styles.navIcon}>🛒</Text>
+          <Text style={styles.navLabel}>Keranjang</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.navItem}>
+          <Text style={styles.navIcon}>🏠</Text>
+          <Text style={styles.navLabel}>Home</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.navItem}>
+          <Text style={styles.navIcon}>👤</Text>
+          <Text style={styles.navLabel}>Profile</Text>
+        </TouchableOpacity>
+      </View>
     </Background>
   );
 };
 
 const styles = StyleSheet.create({
-  iconContainer: {
+  searchContainer: {
+    marginHorizontal: 20,
+    marginTop: 10,
     marginBottom: 20,
   },
-  userIcon: {
-    fontSize: 80,
-    color: '#000',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 30,
-  },
-  label: {
-    alignSelf: 'flex-start',
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 5,
-  },
-  input: {
-    width: '100%',
-    height: 40,
+  searchInput: {
     backgroundColor: '#FFF',
-    borderRadius: 5,
-    paddingHorizontal: 10,
-    marginBottom: 20,
-    fontSize: 16,
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    fontSize: 14,
   },
-  button: {
-    width: '100%',
-    height: 40,
-    backgroundColor: '#FFF',
-    borderRadius: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
+  productsContainer: {
+    paddingHorizontal: 20,
+    paddingBottom: 80,
+  },
+  productCard: {
+    backgroundColor: '#4A2FDB',
+    borderRadius: 10,
+    padding: 15,
     marginBottom: 15,
   },
-  buttonText: {
+  productTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#000',
+    color: '#FFF',
+    marginBottom: 5,
   },
-  createAccountButton: {
-    width: '100%',
-    height: 40,
-    backgroundColor: '#FFF',
-    borderRadius: 5,
-    justifyContent: 'center',
+  productDesc: {
+    fontSize: 14,
+    color: '#EEE',
+    marginBottom: 10,
+    lineHeight: 20,
+  },
+  productFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
-  createAccountButtonText: {
-    fontSize: 18,
+  price: {
+    fontSize: 16,
     fontWeight: 'bold',
+    color: '#FFD700',
+  },
+  productImage: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+  },
+
+  // 🔵 Category Buttons
+  categoryContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingHorizontal: 20,
+    marginBottom: 10,
+  },
+  categoryButton: {
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: '#FFF',
+    alignItems: 'center',
+  },
+  categoryText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#FFF',
+  },
+  handphoneBtn: {
+    backgroundColor: '#3B82F6', // Biru cerah
+  },
+  laptopBtn: {
+    backgroundColor: '#10B981', // Hijau muda
+  },
+  cameraBtn: {
+    backgroundColor: '#F59E0B', // Kuning oranye
+  },
+
+  // 🟤 Bottom Navigation
+  bottomNav: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: '#FFF',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#DDD',
+  },
+  navItem: {
+    alignItems: 'center',
+  },
+  navIcon: {
+    fontSize: 24,
+    marginBottom: 5,
+  },
+  navLabel: {
+    fontSize: 12,
     color: '#000',
   },
 });
 
-export default LoginScreen;
+export default HomeScreen;
